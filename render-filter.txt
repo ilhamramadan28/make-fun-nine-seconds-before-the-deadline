@@ -1,0 +1,19 @@
+[0:v]
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='NINE SECONDS BEFORE THE DEADLINE':fontsize=54:fontcolor=white:x=(w-text_w)/2:y=90:enable='lt(t,6.5)',
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{eif\:9-floor(t/0.722)\:d}':fontsize=430:fontcolor=white:x=(w-text_w)/2:y=280:enable='lt(t,6.5)',
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='406 entries in - $100 on the line':fontsize=52:fontcolor=0xE8E0E8:x=(w-text_w)/2:y=830:enable='between(t,0,1.6)',
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='the leaderboard is settling...':fontsize=52:fontcolor=0xE8E0E8:x=(w-text_w)/2:y=830:enable='between(t,1.6,3.2)',
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='one last entry lands':fontsize=52:fontcolor=0xE8E0E8:x=(w-text_w)/2:y=830:enable='between(t,3.2,4.9)',
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='and then... it LOCKS':fontsize=52:fontcolor=0xE8E0E8:x=(w-text_w)/2:y=830:enable='between(t,4.9,6.5)'
+[pre];
+[pre]split=2[pre1][pre2];
+[pre1]trim=0:6.5,setpts=PTS-STARTPTS[a];
+[pre2]trim=6.5:9,setpts=PTS-STARTPTS,gblur=sigma=28,eq=saturation=0.3[b];
+[a][b]concat=n=2:v=1:a=0[base0];
+[2:v]scale=w='1920*max(0,1-t/6.5)':h=18:eval=frame[bar];
+[base0][bar]overlay=0:1062:enable='lt(t,6.5)'[base];
+[1:v]format=yuva420p,setpts=PTS+6.5/TB[card];
+[base][card]overlay=0:0:enable='between(t,6.5,9.0)',
+drawbox=x=430:y=692:w=9:h=81:color=white:t=fill:enable='gte(t,7.933)',
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf:text='wa8qfxzr':fontsize=62:fontcolor=0x191419:x=432:y=694:enable='gte(t,7.933)'
+[out]
